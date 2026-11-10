@@ -25,6 +25,8 @@ public final class Config {
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCK_SILLY_NEGATIVE_EFFECTS;
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCK_SILLY_ITEMS;
     
+    private static final ForgeConfigSpec.ConfigValue<String> STARLIGHT_PORTAL_ITEM;
+    
     private static final ForgeConfigSpec.BooleanValue BLOCK_SILLY_ENABLED;
 
     private static final ForgeConfigSpec.DoubleValue BLOCK_SILLY_CHANCE;
@@ -38,6 +40,9 @@ public final class Config {
     private static final ForgeConfigSpec.IntValue BLOCK_SILLY_STEAL_ITEMS_ROLLS;
     private static final ForgeConfigSpec.IntValue BLOCK_SILLY_VISUALS_RADIUS;
     private static final ForgeConfigSpec.IntValue BLOCK_SILLY_EFFECT_ROLLS;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_PORTAL_ENERGY_COST;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_PORTAL_SOUL_COST;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_PORTAL_SOUL_RATE;
     
     static {
         BUILDER.push("Parrying");
@@ -110,13 +115,22 @@ public final class Config {
         
         BUILDER.pop();
         
+        BUILDER.push("Starlight Portal");
+        
+        STARLIGHT_PORTAL_ITEM = BUILDER.comment("Item used to activate the portal leading to the Starlight dimensionn").define("starlightPortalItem", "minecraft:enchanted_golden_apple");
+        STARLIGHT_PORTAL_ENERGY_COST = BUILDER.comment("Forge Energy required to activate the Starlight portal").defineInRange("starlightPortalEnergyCost", 1000000, 0, Integer.MAX_VALUE);
+        STARLIGHT_PORTAL_SOUL_COST = BUILDER.comment("Goety Souls required to activate the Starlight portal").defineInRange("starlightPortalSoulCost", 1000000, 0, Integer.MAX_VALUE);
+        STARLIGHT_PORTAL_SOUL_RATE = BUILDER.comment("The amount of souls transferred into the portal block per tick").defineInRange("starlightPortalSoulRate", 100, 0, Integer.MAX_VALUE);
+        
+        BUILDER.pop();
+        
         BUILDER.push("Misc");
         
         WORLDGEN_TYPE = BUILDER
                 .comment("World generation type",
                         "0: Default (vanilla), 1: Arcane, 2: Biome Blend")
                 .defineInRange("worldgenType", 1, 0, 2);
-
+        
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
@@ -130,6 +144,8 @@ public final class Config {
     public static List<String> blockSillyPositiveEffects;
     public static List<String> blockSillyNegativeEffects;
     public static List<String> blockSillyItems;
+    
+    public static ResourceLocation starlightPortalItem;
 
     public static boolean blockSillyEnabled;
 
@@ -144,6 +160,9 @@ public final class Config {
     public static int blockSillyStealItemsRolls;
     public static int blockSillyVisualsRadius;
     public static int blockSillyEffectRolls;
+    public static int starlightPortalEnergyCost;
+    public static int starlightPortalSoulCost;
+    public static int starlightPortalSoulRate;
     
     // =========================================================
     // Sync
@@ -168,6 +187,10 @@ public final class Config {
         blockSillyStealItemsRolls = BLOCK_SILLY_STEAL_ITEMS_ROLLS.get();
         blockSillyVisualsRadius =  BLOCK_SILLY_VISUALS_RADIUS.get();
         blockSillyEffectRolls = BLOCK_SILLY_EFFECT_ROLLS.get();
+        starlightPortalItem = new ResourceLocation(STARLIGHT_PORTAL_ITEM.get());
+        starlightPortalEnergyCost = STARLIGHT_PORTAL_ENERGY_COST.get();
+        starlightPortalSoulCost = STARLIGHT_PORTAL_SOUL_COST.get();
+        starlightPortalSoulRate = STARLIGHT_PORTAL_SOUL_RATE.get();
     }
     
     // =========================================================

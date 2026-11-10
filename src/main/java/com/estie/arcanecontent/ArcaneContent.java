@@ -57,6 +57,7 @@ public class ArcaneContent {
         ArcaneEntities.ENTITY_TYPES.register(modEventBus);
         ArcaneSounds.SOUNDS.register(modEventBus);
         ArcaneBlocks.BLOCKS.register(modEventBus);
+        ArcaneBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ArcaneBlocks.BLOCKS_RU.register(modEventBus);
         ArcaneItems.ITEMS.register(modEventBus);
         ArcaneItems.ITEMS_RU.register(modEventBus);

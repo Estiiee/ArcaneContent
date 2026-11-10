@@ -3,6 +3,7 @@ package com.estie.arcanecontent.init;
 import com.estie.arcanecontent.ArcaneContent;
 import com.estie.arcanecontent.common.block.BlockOfSilly;
 import com.estie.arcanecontent.common.block.FrenzyFireBlock;
+import com.estie.arcanecontent.common.block.PortalCoreBlock;
 import com.estie.arcanecontent.common.block.regions_unexplored.*;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.registries.DeferredRegister;
@@ -38,6 +40,8 @@ public class ArcaneBlocks {
     public static final RegistryObject<LeavesBlock> FROSTBITTEN_LEAVES = BLOCKS.register("frostbitten_leaves",
             () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_LEAVES)));
     
+    public static final RegistryObject<Block> PORTAL_CORE = BLOCKS.register("portal_core", () -> new PortalCoreBlock(
+            BlockBehaviour.Properties.of().pushReaction(PushReaction.BLOCK).strength(-1.0F, 3600000.0F).sound(SoundType.STONE).lightLevel(s -> 3).noLootTable()));
     
     //Regions Unexplored
     public static RegistryObject<Block> ARGILLITE_GRASS_BLOCK = BLOCKS_RU.register("argillite_grass_block",

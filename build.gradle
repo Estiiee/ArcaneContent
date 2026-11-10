@@ -67,8 +67,9 @@ dependencies {
     compileOnly fg.deobf("curse.maven:legendary-monsters-${legendary_monsters_version}")
     compileOnly fg.deobf("curse.maven:spartan-weaponry-${spartan_weaponry_version}")
     compileOnly fg.deobf("curse.maven:alexs-caves-${alexs_caves_version}")
-    compileOnly fg.deobf("curse.maven:goety-${goety_version}")
-    compileOnly fg.deobf("curse.maven:curios-${curios_version}")
+    implementation fg.deobf("curse.maven:goety-${goety_version}")
+    implementation fg.deobf("curse.maven:curios-${curios_version}")
+    implementation fg.deobf("curse.maven:eeeabs-mobs-${eeeabs_mobs_version}")
 
     compileOnly fg.deobf("libs:ArcaneTweaks:0.0.7")
 }

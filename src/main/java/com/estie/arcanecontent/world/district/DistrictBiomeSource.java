@@ -3,7 +3,7 @@ package com.estie.arcanecontent.world.district;
 import com.estie.arcanecontent.ArcaneContent;
 import com.estie.arcanecontent.Config;
 import com.estie.arcanecontent.init.ArcaneBiomes;
-import com.livajq.arcanetweaks.UndergroundBiomeConfigLoader;
+import com.estie.arcanetweaks.UndergroundBiomeConfigLoader;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
