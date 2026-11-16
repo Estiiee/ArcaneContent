@@ -2,6 +2,8 @@ package com.estie.arcanecontent.init;
 
 import com.estie.arcanecontent.ArcaneContent;
 import com.estie.arcanecontent.common.item.BlockItemOfSilly;
+import com.estie.arcanecontent.common.item.BloodgoldArmorItem;
+import com.estie.arcanecontent.common.item.DragonsteelPowerArmorItem;
 import com.estie.arcanecontent.common.item.blooded.BloodedDragonType;
 import com.estie.arcanecontent.common.item.blooded.ItemBloodedArmor;
 import net.minecraft.world.item.ArmorItem;
@@ -37,6 +39,24 @@ public class ArcaneItems {
             () -> new ForgeSpawnEggItem(ArcaneEntities.HOSTILE_GRAVE_GOLEM, 0x2B2429, 0x2E9C9A, new Item.Properties())) : null;
     public static final RegistryObject<ForgeSpawnEggItem> HOSTILE_GRAVE_MONSTROSITY_EGG = ModList.get().isLoaded("goety") ? ITEMS.register("hostile_grave_monstrosity_egg",
             () -> new ForgeSpawnEggItem(ArcaneEntities.HOSTILE_GRAVE_MONSTROSITY, 0x2B2429, 0x8FE01E, new Item.Properties())) : null;
+    
+    public static final RegistryObject<Item> BLOODGOLD_HELMET = ITEMS.register("bloodgold_helmet",
+            () -> new BloodgoldArmorItem(ArcaneArmorMaterials.BLOODGOLD, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_CHESTPLATE = ITEMS.register("bloodgold_chestplate",
+            () -> new BloodgoldArmorItem(ArcaneArmorMaterials.BLOODGOLD, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_LEGGINGS = ITEMS.register("bloodgold_leggings",
+            () -> new BloodgoldArmorItem(ArcaneArmorMaterials.BLOODGOLD, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_BOOTS = ITEMS.register("bloodgold_boots",
+            () -> new BloodgoldArmorItem(ArcaneArmorMaterials.BLOODGOLD, ArmorItem.Type.BOOTS, new Item.Properties()));
+    
+    public static final RegistryObject<Item> DRAGONSTEEL_POWER_HELMET = ITEMS.register("dragonsteel_power_helmet",
+            () -> new DragonsteelPowerArmorItem(ArcaneArmorMaterials.DRAGONSTEEL_POWER, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> DRAGONSTEEL_POWER_CHESTPLATE = ITEMS.register("dragonsteel_power_chestplate",
+            () -> new DragonsteelPowerArmorItem(ArcaneArmorMaterials.DRAGONSTEEL_POWER, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> DRAGONSTEEL_POWER_LEGGINGS = ITEMS.register("dragonsteel_power_leggings",
+            () -> new DragonsteelPowerArmorItem(ArcaneArmorMaterials.DRAGONSTEEL_POWER, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> DRAGONSTEEL_POWER_BOOTS = ITEMS.register("dragonsteel_power_boots",
+            () -> new DragonsteelPowerArmorItem(ArcaneArmorMaterials.DRAGONSTEEL_POWER, ArmorItem.Type.BOOTS, new Item.Properties()));
     
     //Regions Unexplored
     public static final RegistryObject<BlockItem> ARGILLITE_GRASS_BLOCK = ITEMS_RU.register(

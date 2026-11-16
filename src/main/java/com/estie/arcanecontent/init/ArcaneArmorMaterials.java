@@ -45,6 +45,28 @@ public class ArcaneArmorMaterials {
             0F
     );
     
+    public static final ArmorMaterial BLOODGOLD = new ArcaneArmorMaterial(
+            "bloodgold",
+            70,
+            new int[]{5, 7, 9, 5},
+            35,
+            () -> SoundEvents.ARMOR_EQUIP_NETHERITE,
+            () -> Ingredient.of(Items.SHULKER_SHELL),
+            3.0F,
+            0.3F
+    );
+    
+    public static final ArmorMaterial DRAGONSTEEL_POWER = new ArcaneArmorMaterial(
+            "dragonsteel_power",
+            2137,
+            new int[]{5, 7, 9, 5},
+            35,
+            () -> SoundEvents.ARMOR_EQUIP_NETHERITE,
+            () -> Ingredient.of(Items.SHULKER_SHELL),
+            3.0F,
+            0.5F
+    );
+    
     public static ArmorMaterial getBloodedArmorFromElement(BloodedDragonType.DragonElement element) {
         return switch (element) {
             case FIRE -> BLOODED_ARMOR_FIRE;
