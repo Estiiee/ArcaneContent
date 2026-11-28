@@ -65,6 +65,7 @@ public class ArcaneContent {
         ArcaneCreativeTabs.TABS.register(modEventBus);
         ArcaneFeatures.FEATURES.register(modEventBus);
         ArcaneFeatures.FEATURES_RU.register(modEventBus);
+        ArcaneEffects.EFFECTS.register(modEventBus);
         
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, "arcanecontent.toml");
     }

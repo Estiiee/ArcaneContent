@@ -22,5 +22,9 @@ public class ArcaneEntityTypeTagsProvider extends EntityTypeTagsProvider {
         
         tag(ArcaneTags.FRENZY_FIRE_IMMUNE)
                 .add(EntityType.BLAZE, EntityType.MAGMA_CUBE);
+        
+        tag(ArcaneTags.BLOODGOLD_DAMAGE_BONUS)
+                .add(EntityType.WITHER_SKELETON, EntityType.WITHER, EntityType.BLAZE, EntityType.MAGMA_CUBE,
+                        EntityType.ZOMBIFIED_PIGLIN, EntityType.ZOGLIN, EntityType.STRIDER, EntityType.GHAST);
     }
 }

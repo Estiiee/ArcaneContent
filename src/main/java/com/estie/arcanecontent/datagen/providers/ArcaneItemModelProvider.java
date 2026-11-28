@@ -18,14 +18,12 @@ public class ArcaneItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         withExistingParent("block_of_silly", modLoc("block/block_of_silly"));
         withExistingParent("frostbitten_leaves", modLoc("block/frostbitten_leaves"));
-        withExistingParent("bloodgold_helmet", modLoc("item/bloodgold_helmet"));
-        withExistingParent("bloodgold_chestplate", modLoc("item/bloodgold_chestplate"));
-        withExistingParent("bloodgold_leggings", modLoc("item/bloodgold_leggings"));
-        withExistingParent("bloodgold_boots", modLoc("item/bloodgold_boots"));
-        withExistingParent("dragonsteel_power_helmet", modLoc("item/dragonsteel_power_helmet"));
-        withExistingParent("dragonsteel_power_chestplate", modLoc("item/dragonsteel_power_chestplate"));
-        withExistingParent("dragonsteel_power_leggings", modLoc("item/dragonsteel_power_leggings"));
-        withExistingParent("dragonsteel_power_boots", modLoc("item/dragonsteel_power_boots"));
+        
+        for (String piece : new String[]{"helmet", "chestplate", "leggings", "boots"}) {
+            flatItem("bloodgold_" + piece);
+            flatItem("dragonsteel_power_" + piece);
+        }
+        
         if (ArcaneItems.HOSTILE_GRAVE_GOLEM_EGG != null) withExistingParent("hostile_grave_golem_egg", mcLoc("item/template_spawn_egg"));
         if (ArcaneItems.HOSTILE_GRAVE_MONSTROSITY_EGG != null) withExistingParent("hostile_grave_monstrosity_egg", mcLoc("item/template_spawn_egg"));
         
@@ -35,6 +33,11 @@ public class ArcaneItemModelProvider extends ItemModelProvider {
             registerBloodedPiece(set.leggings().get());
             registerBloodedPiece(set.boots().get());
         }
+    }
+    
+    private void flatItem(String name) {
+        withExistingParent(name, mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/" + name));
     }
     
     private void registerBloodedPiece(Item item) {

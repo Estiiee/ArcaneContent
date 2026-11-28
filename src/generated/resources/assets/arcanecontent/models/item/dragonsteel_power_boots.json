@@ -1,3 +1,6 @@
 {
-  "parent": "arcanecontent:item/dragonsteel_power_boots"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanecontent:item/dragonsteel_power_boots"
+  }
 }

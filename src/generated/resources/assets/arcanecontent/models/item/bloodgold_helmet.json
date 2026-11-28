@@ -1,3 +1,6 @@
 {
-  "parent": "arcanecontent:item/bloodgold_helmet"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanecontent:item/bloodgold_helmet"
+  }
 }

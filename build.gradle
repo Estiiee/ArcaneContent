@@ -70,6 +70,7 @@ dependencies {
     implementation fg.deobf("curse.maven:goety-${goety_version}")
     implementation fg.deobf("curse.maven:curios-${curios_version}")
     implementation fg.deobf("curse.maven:eeeabs-mobs-${eeeabs_mobs_version}")
+    implementation fg.deobf("curse.maven:geckolib-${geckolib_version}")
 
     compileOnly fg.deobf("libs:ArcaneTweaks:0.0.7")
 }

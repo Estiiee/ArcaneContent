@@ -16,6 +16,9 @@ public class ArcaneTags {
     public static final TagKey<EntityType<?>> FRENZY_FIRE_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(ArcaneContent.MODID, "frenzy_fire_immune"));
     
+    public static final TagKey<EntityType<?>> BLOODGOLD_DAMAGE_BONUS =
+            TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(ArcaneContent.MODID, "bloodgold_damage_bonus"));
+    
     public static final TagKey<Block> HYDROTHERMAL_VENT_SURFACE =
             TagKey.create(Registries.BLOCK, new ResourceLocation(ArcaneContent.MODID, "hydrothermal_vent_surface"));
 }
