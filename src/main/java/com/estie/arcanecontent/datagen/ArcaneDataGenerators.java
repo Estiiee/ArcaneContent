@@ -9,6 +9,7 @@ import com.estie.arcanecontent.datagen.providers.loot.ArcaneLootTableProvider;
 import com.estie.arcanecontent.datagen.providers.tags.ArcaneBlockTagsProvider;
 import com.estie.arcanecontent.datagen.providers.tags.ArcaneDamageTypeTagsProvider;
 import com.estie.arcanecontent.datagen.providers.tags.ArcaneEntityTypeTagsProvider;
+import com.estie.arcanecontent.datagen.providers.tags.ArcaneItemTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -31,8 +32,8 @@ public class ArcaneDataGenerators {
         boolean client = event.includeClient();
         boolean server = event.includeServer();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        gen.addProvider(server, new ArcaneBlockTagsProvider(output, lookupProvider, existingFileHelper));
-        //gen.addProvider(server, new ArcaneItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
+        var blockTags = gen.addProvider(server, new ArcaneBlockTagsProvider(output, lookupProvider, existingFileHelper));
+        gen.addProvider(server, new ArcaneItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
         gen.addProvider(server, new ArcaneEntityTypeTagsProvider(output, lookupProvider, existingFileHelper));
         
         gen.addProvider(server, new ArcaneLootTableProvider(output));

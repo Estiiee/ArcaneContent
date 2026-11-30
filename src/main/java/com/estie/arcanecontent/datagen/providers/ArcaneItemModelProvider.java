@@ -24,6 +24,10 @@ public class ArcaneItemModelProvider extends ItemModelProvider {
             flatItem("dragonsteel_power_" + piece);
         }
         
+        for (String tool : new String[]{"sword", "pickaxe", "axe", "shovel", "sickle"}) {
+            toolItem("bloodgold_" + tool);
+        }
+        
         if (ArcaneItems.HOSTILE_GRAVE_GOLEM_EGG != null) withExistingParent("hostile_grave_golem_egg", mcLoc("item/template_spawn_egg"));
         if (ArcaneItems.HOSTILE_GRAVE_MONSTROSITY_EGG != null) withExistingParent("hostile_grave_monstrosity_egg", mcLoc("item/template_spawn_egg"));
         
@@ -35,8 +39,11 @@ public class ArcaneItemModelProvider extends ItemModelProvider {
         }
     }
     
-    private void flatItem(String name) {
-        withExistingParent(name, mcLoc("item/generated"))
+    private void flatItem(String name) { generic(name, "item/generated"); }
+    private void toolItem(String name) { generic(name, "item/handheld"); }
+    
+    private void generic(String name, String parent) {
+        withExistingParent(name, mcLoc(parent))
                 .texture("layer0", modLoc("item/" + name));
     }
     

@@ -1,14 +1,10 @@
 package com.estie.arcanecontent.init;
 
 import com.estie.arcanecontent.ArcaneContent;
-import com.estie.arcanecontent.common.item.BlockItemOfSilly;
-import com.estie.arcanecontent.common.item.BloodgoldArmorItem;
-import com.estie.arcanecontent.common.item.DragonsteelPowerArmorItem;
+import com.estie.arcanecontent.common.item.*;
 import com.estie.arcanecontent.common.item.blooded.BloodedDragonType;
 import com.estie.arcanecontent.common.item.blooded.ItemBloodedArmor;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
@@ -39,6 +35,17 @@ public class ArcaneItems {
             () -> new ForgeSpawnEggItem(ArcaneEntities.HOSTILE_GRAVE_GOLEM, 0x2B2429, 0x2E9C9A, new Item.Properties())) : null;
     public static final RegistryObject<ForgeSpawnEggItem> HOSTILE_GRAVE_MONSTROSITY_EGG = ModList.get().isLoaded("goety") ? ITEMS.register("hostile_grave_monstrosity_egg",
             () -> new ForgeSpawnEggItem(ArcaneEntities.HOSTILE_GRAVE_MONSTROSITY, 0x2B2429, 0x8FE01E, new Item.Properties())) : null;
+    
+    public static final RegistryObject<Item> BLOODGOLD_SWORD = ITEMS.register("bloodgold_sword",
+            () -> new BloodgoldSwordItem(ArcaneItemTiers.BLOODGOLD, 15, -2.4F, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_PICKAXE = ITEMS.register("bloodgold_pickaxe",
+            () -> new BloodgoldPickaxeItem(ArcaneItemTiers.BLOODGOLD, 10, -2.8F, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_AXE = ITEMS.register("bloodgold_axe",
+            () -> new BloodgoldAxeItem(ArcaneItemTiers.BLOODGOLD, 24, -3.0F, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_SHOVEL = ITEMS.register("bloodgold_shovel",
+            () -> new BloodgoldShovelItem(ArcaneItemTiers.BLOODGOLD, 12, -3.0F, new Item.Properties()));
+    public static final RegistryObject<Item> BLOODGOLD_SICKLE = ITEMS.register("bloodgold_sickle",
+            () -> new BloodgoldSickleItem(ArcaneItemTiers.BLOODGOLD, 8, -2.0F, new Item.Properties()));
     
     public static final RegistryObject<Item> BLOODGOLD_HELMET = ITEMS.register("bloodgold_helmet",
             () -> new BloodgoldArmorItem(ArcaneArmorMaterials.BLOODGOLD, ArmorItem.Type.HELMET, new Item.Properties()));
