@@ -64,4 +64,8 @@ public class ArcaneSounds {
     public static final RegistryObject<SoundEvent> WITHER_BOSS_PHASE_3 =
             SOUNDS.register("wither_boss_phase_3",
                     () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ArcaneContent.MODID, "wither_boss_phase_3")));
+    
+    public static final RegistryObject<SoundEvent> STARLIGHT_THUNDER =
+            SOUNDS.register("starlight_thunder",
+                    () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ArcaneContent.MODID, "starlight_thunder")));
 }

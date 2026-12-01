@@ -44,6 +44,18 @@
       "arcanecontent:mrkrabs_sadge"
     ]
   },
+  "starlight_thunder": {
+    "sounds": [
+      "arcanecontent:starlight_thunder_1",
+      "arcanecontent:starlight_thunder_2",
+      "arcanecontent:starlight_thunder_3",
+      "arcanecontent:starlight_thunder_4",
+      "arcanecontent:starlight_thunder_5",
+      "arcanecontent:starlight_thunder_6",
+      "arcanecontent:starlight_thunder_7",
+      "arcanecontent:starlight_thunder_8"
+    ]
+  },
   "wither_boss_phase_1": {
     "sounds": [
       "arcanecontent:wither_boss_phase_1"

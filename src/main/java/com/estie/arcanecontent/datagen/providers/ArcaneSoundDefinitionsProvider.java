@@ -29,5 +29,15 @@ public class ArcaneSoundDefinitionsProvider extends SoundDefinitionsProvider {
         add("wither_boss_phase_1", definition().with(sound(modLoc("wither_boss_phase_1"))));
         add("wither_boss_phase_2", definition().with(sound(modLoc("wither_boss_phase_2"))));
         add("wither_boss_phase_3", definition().with(sound(modLoc("wither_boss_phase_3"))));
+        add("starlight_thunder", definition().with(
+                sound(modLoc("starlight_thunder_1")),
+                sound(modLoc("starlight_thunder_2")),
+                sound(modLoc("starlight_thunder_3")),
+                sound(modLoc("starlight_thunder_4")),
+                sound(modLoc("starlight_thunder_5")),
+                sound(modLoc("starlight_thunder_6")),
+                sound(modLoc("starlight_thunder_7")),
+                sound(modLoc("starlight_thunder_8"))
+        ));
     }
 }
