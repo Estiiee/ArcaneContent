@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "arcanecontent.refmap.json",
   "mixins": [
-    "eeeabsmobs.PortalStructureHelperMixin"
+    "eeeabsmobs.PortalStructureHelperMixin",
+    "vanilla.NoiseBasedChunkGeneratorMixin",
+    "vanilla.StructureMixin"
   ],
   "client": [
   ]

@@ -4,6 +4,7 @@ import com.Polarice3.Goety.client.render.GraveGolemRenderer;
 import com.Polarice3.Goety.client.render.GraveMonstrosityRenderer;
 import com.estie.arcanecontent.client.render.entity.layer.LayerBloodedArmorOverlay;
 import com.estie.arcanecontent.init.*;
+import com.estie.arcanecontent.world.skylandsahh.SkyIslandsConfig;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -68,6 +69,7 @@ public class ArcaneContent {
         ArcaneEffects.EFFECTS.register(modEventBus);
         
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, "arcanecontent.toml");
+        context.registerConfig(ModConfig.Type.COMMON, SkyIslandsConfig.SPEC, "arcanecontent_skyislands.toml");
     }
     
     public static boolean tweaksLoaded() {

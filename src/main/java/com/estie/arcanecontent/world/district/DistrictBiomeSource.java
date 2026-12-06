@@ -3,6 +3,7 @@ package com.estie.arcanecontent.world.district;
 import com.estie.arcanecontent.ArcaneContent;
 import com.estie.arcanecontent.Config;
 import com.estie.arcanecontent.init.ArcaneBiomes;
+import com.estie.arcanecontent.world.skylandsahh.gen.IslandHooks;
 import com.estie.arcanetweaks.config.UndergroundBiomeConfigLoader;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -103,6 +104,20 @@ public class DistrictBiomeSource extends BiomeSource {
     
     @Override
     public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
+        Holder<Biome> result = getNoiseBiomeInner(quartX, quartY, quartZ, sampler);
+        int maskY = IslandHooks.maskQuartY();
+        if (result == null || quartY == maskY) return result;
+        Holder<Biome> column = getNoiseBiomeInner(quartX, maskY, quartZ, sampler);
+        if (column == null || !IslandHooks.isMaskBiome(column)) return result;
+        ResourceKey<Biome> under = IslandHooks.underBiomeKey();
+        if (under != null && quartY < IslandHooks.underBiomeBelowQuartY()) {
+            Holder<Biome> ocean = biomeHolders.get(under);
+            if (ocean != null) return ocean;
+        }
+        return column;
+    }
+    
+    private Holder<Biome> getNoiseBiomeInner(int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
         if (!ArcaneContent.tweaksLoaded()) return null;
         
         Holder<Biome> original = delegate.getNoiseBiome(quartX, quartY, quartZ, sampler);

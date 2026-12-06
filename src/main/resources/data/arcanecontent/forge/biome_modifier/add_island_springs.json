@@ -1,0 +1,1 @@
+{ "type": "forge:add_features", "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:river"], "features": "arcanecontent:island_springs", "step": "fluid_springs" }
