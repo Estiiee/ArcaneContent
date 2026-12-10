@@ -2,6 +2,8 @@ package com.estie.arcanecontent.common.effect;
 
 import com.estie.arcanecontent.init.ArcaneDamageSources;
 import com.estie.arcanecontent.init.ArcaneEffects;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,6 +17,11 @@ public class DraconicShieldingEffect extends MobEffect {
     
     public DraconicShieldingEffect(int pColor) {
         super(MobEffectCategory.BENEFICIAL, pColor);
+    }
+    
+    @Override
+    public Component getDisplayName() {
+        return super.getDisplayName().copy().withStyle(ChatFormatting.DARK_RED);
     }
     
     @Override

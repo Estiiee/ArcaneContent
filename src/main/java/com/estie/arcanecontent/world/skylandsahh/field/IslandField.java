@@ -22,7 +22,7 @@ public final class IslandField {
     public IslandField(long seed, IslandSettings settings) {
         this.seed = seed;
         this.s = settings;
-        //cluster centres are jittered by up to cellSize*0.3 and islands reach clusterReach() from there
+        // cluster centres are jittered by up to cellSize*0.3 and islands reach clusterReach() from there
         int cellReach = s.clusterReach() + (int) Math.ceil(s.cellSize * 0.3);
         this.cellRadius = (int) Math.ceil(cellReach / (double) s.cellSize);
     }
@@ -70,11 +70,11 @@ public final class IslandField {
         int ccx = cellX * s.cellSize + s.cellSize / 2 + Noises.rangeInt(cs, 2, -jitter, jitter);
         int ccz = cellZ * s.cellSize + s.cellSize / 2 + Noises.rangeInt(cs, 3, -jitter, jitter);
 
-        //centre height: triangular distribution so mid heights are most common
+        // centre height: triangular distribution so mid heights are most common
         double u = (Noises.unit(Noises.hash(cs, 4)) + Noises.unit(Noises.hash(cs, 5))) * 0.5;
         int ccy = (int) Math.round(s.minY + (s.maxY - s.minY) * u);
 
-        //size tier: 0 tiny, 1 small, 2 medium, 3 large, 4 massive
+        // size tier: 0 tiny, 1 small, 2 medium, 3 large, 4 massive
         double t = Noises.unit(Noises.hash(cs, 6));
         double c1 = s.tinyChance;
         double c2 = c1 + s.smallChance;
@@ -90,7 +90,7 @@ public final class IslandField {
 
         List<Island> list = new ArrayList<>();
 
-        //anchor
+        // ---- anchor
         int arx = Math.max(8, (int) Math.round(Noises.range(cs, 10, s.minRadius, s.maxRadius) * tierScale));
         int arz = Math.max(8, (int) Math.round(arx * Noises.range(cs, 11, 0.72, 1.15)));
         if (arch == Island.Archetype.CRESCENT) {
@@ -101,7 +101,7 @@ public final class IslandField {
         list.add(makeIsland(Island.Kind.ANCHOR, arch, ccx, ccy, ccz, arx, arz,
                 baseRot + Noises.range(cs, 12, -0.45, 0.45), cs ^ 0xA11C0DEL));
 
-        //satellites
+        // ---- satellites
         int satMin, satMax;
         if (tiny) { satMin = 0; satMax = 1; }
         else if (small) { satMin = 1; satMax = 2; }
@@ -123,7 +123,7 @@ public final class IslandField {
                     Noises.range(ss, 6, 0, Math.PI * 2), ss));
         }
 
-        //hanging spires (not on the small tiers)
+        // ---- hanging spires (not on the small tiers)
         int spireCount = (tiny || small) ? 0 : Noises.rangeInt(cs, 30, 0, s.maxSpires);
         for (int i = 0; i < spireCount; i++) {
             long ss = Noises.hash(cs, 200 + i);
@@ -137,7 +137,7 @@ public final class IslandField {
             list.add(makeSpire(arch, sx, sy, sz, srx, srz, Noises.range(ss, 6, 0, Math.PI * 2), ss));
         }
 
-        //rising pinnacles (medium and up, on anchors with a flat-ish top)
+        // ---- rising pinnacles (medium and up, on anchors with a flat-ish top)
         if (tier >= 2 && (arch == Island.Archetype.CLASSIC || arch == Island.Archetype.TERRACE)) {
             Island anchor = list.get(0);
             int maxPin = s.maxPinnacles + (large ? 1 : 0) + (massive ? 2 : 0);
@@ -158,7 +158,7 @@ public final class IslandField {
             }
         }
 
-        //floating rubble
+        // ---- floating rubble
         int dMin = tiny ? 1 : (small ? 2 : s.minDebris);
         int dMax = tiny ? 3 : (small ? 5 : (massive ? (int) Math.round(s.maxDebris * 1.5) : s.maxDebris));
         int debris = dMax <= 0 ? 0 : Noises.rangeInt(cs, 50, Math.min(dMin, dMax), Math.max(dMin, dMax));
@@ -249,7 +249,7 @@ public final class IslandField {
         if (i.kind == Island.Kind.DEBRIS) return sampleDebris(i, x, z, out);
         if (i.kind == Island.Kind.PINNACLE) return samplePinnacle(i, x, z, out);
 
-        //domain warp: pushes the outline around at a scale much larger than the edge wobble
+        // domain warp: pushes the outline around at a scale much larger than the edge wobble
         double warp = 0.22 * Math.min(i.rx, i.rz);
         double wx = x + warp * Noises.fbm2(i.seed + 11, x * 0.018, z * 0.018, 3, 0.5);
         double wz = z + warp * Noises.fbm2(i.seed + 12, x * 0.018 + 50, z * 0.018 + 50, 3, 0.5);
@@ -261,7 +261,7 @@ public final class IslandField {
         double r = Math.sqrt(nx * nx + nz * nz);
         double ux = r < 1e-6 ? 1 : nx / r, uz = r < 1e-6 ? 0 : nz / r;
 
-        //lobes (low freq by direction) + scallops (higher freq) + a little world-space wear
+        // lobes (low freq by direction) + scallops (higher freq) + a little world-space wear
         double wob = 1.0
                 + 0.20 * Noises.fbm2(i.seed + 1, ux * 2.4 + 7, uz * 2.4 + 3, 2, 0.5)
                 + 0.08 * Noises.fbm2(i.seed + 5, ux * 6.0 + 1, uz * 6.0 + 9, 2, 0.5)
@@ -279,12 +279,12 @@ public final class IslandField {
             }
             default -> {}
         }
-        //taper towards the edge of the island mask: 1 = well inside, 0 = on the border
+        // taper towards the edge of the island mask: 1 = well inside, 0 = on the border
         cov -= (1.0 - edge) * 1.1;
         if (cov <= 0.02) return false;
 
-        //steep rim: the top reaches full height quickly -> sheer cliff edges, broad flat plateau
-        double fall = Noises.smooth(cov / 0.15);
+        // the top rounds off gradually towards the rim (dome-like), while the middle stays flat
+        double fall = Noises.smooth(cov / i.topWidth);
         double surf = Noises.fbm2(i.seed + 3, x * 0.03, z * 0.03, 3, 0.5) * 2.2 * Noises.smooth(cov / 0.4);
 
         double top = i.plateau * fall + surf;
@@ -301,8 +301,9 @@ public final class IslandField {
         }
         int topY = i.cy + (int) Math.round(top);
 
-        //underbelly: thick rim wall + an offset conical tail
-        double body = i.cliff * Noises.smooth(cov / 0.12) * (0.65 + 0.35 * Math.sqrt(cov));
+        // underbelly: thickness narrows continuously towards the rim (V for exp 1.0, round U for exp 0.5),
+        // plus an offset conical tail. No vertical rim wall.
+        double body = i.cliff * 2.0 * Math.pow(cov, i.profileExp);
         double tx = (lx - i.hangOffX) / i.tailRx, tz = (lz - i.hangOffZ) / i.tailRz;
         double tcov = 1.0 - tx * tx - tz * tz;
         double hangDepth = 0;
@@ -310,7 +311,7 @@ public final class IslandField {
             double n = Noises.fbm2(i.seed + 4, x * 0.06, z * 0.06, 2, 0.5) * 0.5 + 0.5;
             hangDepth = i.hang * Math.pow(tcov, 1.3) * (0.82 + 0.36 * n);
         }
-        int thickness = Math.max(3, (int) Math.round(body + hangDepth + 3));
+        int thickness = Math.min(s.maxThickness, Math.max(3, (int) Math.round(body + hangDepth + 3)));
         out[0] = topY - thickness + 1;
         out[1] = topY;
         return true;
@@ -373,7 +374,7 @@ public final class IslandField {
             buf[n++] = tmp[2];
         }
         if (n == 0) return EMPTY;
-        //insertion sort by bottom (n is tiny)
+        // insertion sort by bottom (n is tiny)
         for (int a = 3; a < n; a += 3) {
             int b0 = buf[a], t0 = buf[a + 1], f0 = buf[a + 2], k = a - 3;
             while (k >= 0 && buf[k] > b0) {
@@ -400,6 +401,11 @@ public final class IslandField {
             }
         }
         return java.util.Arrays.copyOf(buf, w);
+    }
+
+    /** Smooth [-1,1] noise that wobbles the shoreline slope, shared by chunk generation and height queries. */
+    public double shoreNoise(int x, int z) {
+        return Noises.fbm2(seed ^ 0x5408E5L, x * 0.035, z * 0.035, 3, 0.5);
     }
 
     /** Smooth [-1,1] noise for the ocean floor, shared by chunk generation and height queries. */

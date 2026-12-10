@@ -4,33 +4,34 @@ import java.util.List;
 import com.estie.arcanecontent.world.skylandsahh.field.IslandSettings;
 import net.minecraftforge.common.ForgeConfigSpec;
 
+/** Forge COMMON config. Register with: ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, SkyIslandsConfig.SPEC); */
 public final class SkyIslandsConfig {
     public static final ForgeConfigSpec SPEC;
-
+    
     static final ForgeConfigSpec.BooleanValue ENABLED;
     static final ForgeConfigSpec.ConfigValue<List<? extends String>> MASK_BIOMES;
     static final ForgeConfigSpec.IntValue MASK_SAMPLE_QUART_Y;
     static final ForgeConfigSpec.BooleanValue BEDROCK_FLOOR;
     static final ForgeConfigSpec.ConfigValue<String> TOP_BLOCK, FILLER_BLOCK, STONE_BLOCK, DEEPSLATE_BLOCK;
-
+    
     static final ForgeConfigSpec.BooleanValue OCEAN_ENABLED;
-    static final ForgeConfigSpec.IntValue OCEAN_FLOOR_Y, OCEAN_FLOOR_NOISE, OCEAN_UNDER_BIOME_BELOW_Y;
+    static final ForgeConfigSpec.IntValue OCEAN_FLOOR_Y, OCEAN_FLOOR_NOISE, OCEAN_UNDER_BIOME_BELOW_Y, OCEAN_SHORE_RADIUS;
     static final ForgeConfigSpec.ConfigValue<String> OCEAN_FLOOR_BLOCK, OCEAN_UNDER_BIOME;
-
+    
     static final ForgeConfigSpec.IntValue MASK_BLUR_RADIUS;
     static final ForgeConfigSpec.BooleanValue DEBUG_STRUCTURES;
-
-    static final ForgeConfigSpec.BooleanValue FOOTPRINT_CHECK;
+    
+    static final ForgeConfigSpec.ConfigValue<String> FOOTPRINT_MODE;
     static final ForgeConfigSpec.IntValue FOOTPRINT_RADIUS, FOOTPRINT_MAX_DELTA;
-    static final ForgeConfigSpec.ConfigValue<List<? extends String>> STRUCT_BLOCKED, STRUCT_SKIP_FOOTPRINT;
-
+    static final ForgeConfigSpec.ConfigValue<List<? extends String>> STRUCT_BLOCKED, STRUCT_SKIP_FOOTPRINT, STRUCT_CENTER_ONLY;
+    
     static final ForgeConfigSpec.IntValue CELL_SIZE, MIN_RADIUS, MAX_RADIUS, MIN_Y, MAX_Y, MAX_THICKNESS,
             MIN_SATELLITES, MAX_SATELLITES, MAX_SPIRES, MAX_PINNACLES, PINNACLE_MAX_HEIGHT, MIN_DEBRIS, MAX_DEBRIS;
     static final ForgeConfigSpec.DoubleValue TINY_CHANCE, SMALL_CHANCE, LARGE_CHANCE, MASSIVE_CHANCE, CLUSTER_CHANCE, CLASSIC_W, BOWL_W, CRESCENT_W, TERRACE_W;
-
+    
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-
+        
         b.push("general");
         ENABLED = b.comment("Master switch.").define("enabled", true);
         MASK_BIOMES = b.comment("Biomes that become sky islands. Entries starting with '#' are biome tags.",
@@ -47,29 +48,37 @@ public final class SkyIslandsConfig {
                 .defineInRange("maskBlurRadius", 6, 1, 12);
         DEBUG_STRUCTURES = b.comment("Log every structure start decision made in island chunks.").define("debugStructures", false);
         b.pop();
-
+        
         b.push("blocks");
         TOP_BLOCK = b.define("top", "minecraft:grass_block");
         FILLER_BLOCK = b.define("filler", "minecraft:dirt");
         STONE_BLOCK = b.define("stone", "minecraft:stone");
         DEEPSLATE_BLOCK = b.define("deepslate", "minecraft:deepslate");
         b.pop();
-
+        
         b.push("ocean");
         OCEAN_ENABLED = b.comment("Fill the space below the islands with ocean (solid floor + water up to sea level) instead of void.")
                 .define("enabled", true);
         OCEAN_FLOOR_Y = b.comment("Average ocean floor height.").defineInRange("floorY", 28, -48, 58);
         OCEAN_FLOOR_NOISE = b.comment("+/- blocks of rolling variation on the floor.").defineInRange("floorNoise", 6, 0, 30);
+        OCEAN_SHORE_RADIUS = b.comment("Width of the sloping shore between vanilla terrain and the ocean, in quarts (4 blocks).",
+                        "The ground blends from the vanilla surface (at the border) to the ocean floor over about radius*4 blocks.",
+                        "Higher = longer, gentler slope. Also costs a little more per chunk.")
+                .defineInRange("shoreRadius", 16, 2, 24);
         OCEAN_FLOOR_BLOCK = b.comment("Top 3 layers of the ocean floor.").define("floorBlock", "minecraft:gravel");
         OCEAN_UNDER_BIOME = b.comment("Biome stored for island columns below 'underBiomeBelowY' (needs the DistrictBiomeSource wrapper). Empty = disabled.")
                 .define("underBiome", "minecraft:deep_ocean");
         OCEAN_UNDER_BIOME_BELOW_Y = b.comment("Block Y below which the under-biome applies (sea level + 1).")
                 .defineInRange("underBiomeBelowY", 64, -64, 320);
         b.pop();
-
+        
         b.push("structures");
-        FOOTPRINT_CHECK = b.comment("Only let a structure start on an island column if the ground around it is solid and level enough.")
-                .define("footprintCheck", true);
+        FOOTPRINT_MODE = b.comment("How strictly a structure start in an island chunk is checked for ground:",
+                        "full   = solid ground of similar height on a grid around the start (see footprintRadius / footprintMaxHeightDelta)",
+                        "center = only the start column needs island ground, the surroundings may hang over the void/ocean",
+                        "off    = no check at all; structures start wherever vanilla places them (they sit at the heightmap height:",
+                        "         island top, ocean floor or water surface)")
+                .defineInList("footprintMode", "full", List.of("full", "center", "off"));
         FOOTPRINT_RADIUS = b.comment("Half-size (blocks) of the square checked around the structure start.")
                 .defineInRange("footprintRadius", 32, 4, 128);
         FOOTPRINT_MAX_DELTA = b.comment("Max ground height difference (blocks) within the footprint.")
@@ -77,10 +86,12 @@ public final class SkyIslandsConfig {
         STRUCT_BLOCKED = b.comment("Structures never generated in island columns.")
                 .defineListAllowEmpty("blocked", List.of("minecraft:mineshaft", "minecraft:mineshaft_mesa", "minecraft:buried_treasure"),
                         o -> o instanceof String);
-        STRUCT_SKIP_FOOTPRINT = b.comment("Structures that ignore the footprint check (e.g. underground ones).")
+        STRUCT_SKIP_FOOTPRINT = b.comment("Per-structure override: these use mode 'off' no matter what footprintMode says.")
                 .defineListAllowEmpty("skipFootprint", List.of("minecraft:stronghold"), o -> o instanceof String);
+        STRUCT_CENTER_ONLY = b.comment("Per-structure override: these use mode 'center' no matter what footprintMode says.")
+                .defineListAllowEmpty("centerOnly", List.of(), o -> o instanceof String);
         b.pop();
-
+        
         IslandSettings d = IslandSettings.defaults();
         b.push("islands");
         CELL_SIZE = b.defineInRange("cellSize", d.cellSize, 48, 512);
@@ -106,12 +117,12 @@ public final class SkyIslandsConfig {
         CRESCENT_W = b.defineInRange("crescentWeight", d.crescentWeight, 0.0, 10.0);
         TERRACE_W = b.defineInRange("terraceWeight", d.terraceWeight, 0.0, 10.0);
         b.pop();
-
+        
         SPEC = b.build();
     }
-
+    
     private SkyIslandsConfig() {}
-
+    
     static IslandSettings readSettings() {
         IslandSettings s = new IslandSettings();
         s.cellSize = CELL_SIZE.get();

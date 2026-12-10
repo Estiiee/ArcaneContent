@@ -17,6 +17,9 @@ public final class Island {
     /** Conservative horizontal bounding radius (blocks). */
     public final double reach;
     public final double reach2;
+    /** Side profile: thickness ~ coverage^profileExp (0.5 = round U, 1.0 = V) and how wide the top rounds off towards the rim. */
+    public final double profileExp;
+    public final double topWidth;
     /** Cached result of the centre-column mask test: 0 = unknown, 1 = accepted, 2 = rejected. */
     public volatile byte maskState;
 
@@ -41,6 +44,8 @@ public final class Island {
         this.seed = seed;
         this.reach = Math.max(rx, rz) * 1.65 + 2;
         this.reach2 = reach * reach;
+        this.profileExp = 0.5 + 0.5 * Noises.unit(Noises.hash(seed, 77));
+        this.topWidth = 0.28 + 0.20 * Noises.unit(Noises.hash(seed, 78));
     }
 
     /** Rubble and pinnacles are bare rock: no grass on top. */

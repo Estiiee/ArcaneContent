@@ -26,6 +26,7 @@
   "death.attack.in_frenzy_fire.0": "%1$s's Mind and Soul have burnt in the Frenzied Flame.",
   "death.attack.in_frenzy_fire.1": "%1$s has succumbed to the Frenzied Flame.",
   "death.attack.in_frenzy_fire.2": "%1$s's soul was torched away by the Frenzied flame.",
+  "effect.arcanecontent.draconic_shielding": "Draconic Shielding",
   "arcanecontent.wither_summon_tip": "Check the questbook on how to summon the wither",
   "arcanecontent.starlight_portal_fail": "The portal fails to activate, it seems to require some sort of key",
   "arcanecontent.starlight_portal_not_ready": "The portal tries to activate, but does not have sufficient energy",
